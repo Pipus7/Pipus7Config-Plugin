@@ -1,0 +1,7 @@
+name: Pipus7ConfigPlugin
+version: '${version}'
+
+main: org.Pipus7.pipus7ConfigPlugin.Pipus7ConfigPlugin
+paper-plugin-loader: org.Pipus7.pipus7ConfigPlugin.Pipus7ConfigPluginLoader
+api-version: '26.4.1'
+load: POSTWORLD
