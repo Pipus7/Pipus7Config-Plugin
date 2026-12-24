@@ -39,11 +39,15 @@ public final class Pipus7ConfigPlugin extends JavaPlugin {
             throw new RuntimeException(e);
         }
 
+        PluginConfigPipus7.loadConfig(PluginConfigPipus7.class, PluginConfigPipus7.ConfigName);
+
         // Plugin startup logic
     }
 
     @Override
     public void onDisable() {
+
+        PluginConfigPipus7.saveConfig(PluginConfigPipus7.class, PluginConfigPipus7.AllvariablesList, PluginConfigPipus7.ConfigName);
         // Plugin shutdown logic
     }
 }
