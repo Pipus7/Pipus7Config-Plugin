@@ -3,6 +3,7 @@ import org.gradle.kotlin.dsl.repositories
 plugins {
     id("java-library")
     id("xyz.jpenilla.run-paper") version "3.2.0"
+    id ("maven-publish")
 }
 
 repositories {
@@ -37,5 +38,26 @@ tasks {
 }
 
 
+publishing {
+    publications {
 
+        create<MavenPublication>("mavenJava") {
+            groupId = "com.pipus7"
+            artifactId = "pipus7config-plugin"
+            version = project.version.toString()
+        }
+    }
+
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/Pipus7/Pipus7Config-Plugin")
+
+            credentials {
+                username = System.getenv("USERNAME")
+                password = System.getenv("TOKEN")
+            }
+        }
+    }
+}
 
