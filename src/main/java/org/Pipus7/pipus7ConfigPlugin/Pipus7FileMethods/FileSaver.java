@@ -44,32 +44,11 @@ public class FileSaver {
                     e.printStackTrace();
                 }
 
-                if (UnknownValue instanceof String) {
-
-                    bw.write(variablename + ".String." + UnknownValue + ".");
-                    bw.newLine();
-
-                } else if (UnknownValue instanceof Boolean) {
-                    if (((Boolean) UnknownValue).booleanValue()) {
-
-                        bw.write(variablename + ".Boolean." + true + ".");
-                        bw.newLine();
-
-                    } else {
-
-                        bw.write(variablename + ".Boolean." + "false" + ".");
-                        bw.newLine();
-
-                    }
-
-                } else if (UnknownValue instanceof Integer) {
 
 
-                    bw.write(variablename + ".Integer." + UnknownValue);
-                    bw.newLine();
+                bw.write(variablename + "." + UnknownValue + ".");
+                bw.newLine();
 
-
-                }
             }
             bw.close();
         } catch (IOException e) {

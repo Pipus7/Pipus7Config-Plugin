@@ -25,14 +25,18 @@ public class FileReader {
             try(Scanner scan = new Scanner(Configfile)) {
                 while (scan.hasNextLine()) {
                     String line = scan.nextLine();
+
+                    if (line.isEmpty() | line.startsWith("/")) {
+
+                        continue;
+
+                    }
                     enum scanningtype {
                         VARIABLESEARCHING,
-                        TYPESEARCHING,
                         VALUESEARCHING
                     }
                     StringBuilder fillingString = new StringBuilder();
                     String variablename = "";
-                    String variabletype = "";
                     String variablevalue = "";
 
                     scanningtype scanningtypevar = scanningtype.VARIABLESEARCHING;
@@ -42,11 +46,8 @@ public class FileReader {
                             if (scanningtypevar == scanningtype.VARIABLESEARCHING) {
                                 variablename = fillingString.toString();
                                 fillingString = new StringBuilder();
-                                scanningtypevar = scanningtype.TYPESEARCHING;
-                            } else if (scanningtypevar == scanningtype.TYPESEARCHING) {
-                                variabletype = fillingString.toString();
-                                fillingString = new StringBuilder();
                                 scanningtypevar = scanningtype.VALUESEARCHING;
+
                             } else {
                                 variablevalue = fillingString.toString();
                                 fillingString = new StringBuilder();
@@ -69,7 +70,7 @@ public class FileReader {
                         e.printStackTrace();
                     }
 
-                    System.out.println("Read line: " + variablename + ", " + variabletype + ", " + variablevalue);
+                    System.out.println("Read line: " + variablename + ", " + variablevalue);
                 }
 
 
