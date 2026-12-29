@@ -30,7 +30,7 @@ public class FileSaver {
                     bw.newLine();
                     continue;
 
-                } else if (charvariable[1] == '!') {
+                } else if (charvariable[0] == '!') {
 
                     bw.newLine();
                     continue;
