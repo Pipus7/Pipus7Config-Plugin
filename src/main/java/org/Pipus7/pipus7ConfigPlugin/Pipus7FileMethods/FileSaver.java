@@ -25,7 +25,8 @@ public class FileSaver {
 
 
                 if (charvariable[0] == '/') {
-                    bw.write("//" + variablename);
+
+                    bw.write("/" + variablename);
                     bw.newLine();
                     continue;
 
